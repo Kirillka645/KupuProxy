@@ -19,12 +19,13 @@
 
 | Платформа | Версия | Как запустить |
 | :--- | :--- | :--- |
+| **Android 7+** | [Скачать APK • 1.5.0.0 Preview](https://github.com/Kirillka645/KupuProxy/releases/download/v1.5.0.0/KupuProxy-Preview-v1.5.0.0.apk) | Устанавливается рядом со стабильной версией |
 | **Android 7+** | [Стабильный APK • 1.4.0.4](https://github.com/Kirillka645/KupuProxy/releases/download/v1.4.0.4/KupuProxy-v1.4.0.4.apk) | Откройте APK на телефоне |
 | **Windows x64** | [Desktop • 1.5.0.0](https://github.com/Kirillka645/KupuProxy/releases/tag/v1.5.0.0) | Распакуйте ZIP и откройте `KupuProxy.exe`. Для JAR нужна Java 17 |
 | **Linux и macOS** | [Все выпуски](https://github.com/Kirillka645/KupuProxy/releases) | Выберите DEB или архив для Linux, DMG для macOS |
 
 > [!NOTE]
-> Для Android остаётся доступной версия 1.4.0.4. Выпуск нового APK ожидает подписи прежним ключом. Сохраните установленную версию и избранное.
+> Preview подписана отдельным отладочным сертификатом. У неё собственные настройки и избранное. Для обновления поверх 1.4.0.4 необходим прежний ключ подписи. Не удаляйте стабильную версию.
 
 ## Что изменилось в 1.5
 

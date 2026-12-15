@@ -2,7 +2,9 @@ package com.kupuproxy.app.updater
 
 /** Pure validation rules shared by update metadata parsing and APK verification. */
 internal object UpdateArtifactPolicy {
-    private const val APK_PREFIX = "KupuProxy-"
+    private val APK_PREFIX = if (com.kupuproxy.app.BuildConfig.APPLICATION_ID.endsWith(".preview")) {
+        "KupuProxy-Preview-"
+    } else "KupuProxy-"
 
     fun normalizedVersion(value: String): String =
         value.trim().removePrefix("v").removePrefix("V").trim()

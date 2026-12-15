@@ -28,7 +28,9 @@ class UpdateManifestTest {
     @Test
     fun versionAndTagAgree() {
         val version = manifest.getString("version")
-        assertEquals("v$version", manifest.getString("tag_name"))
+        val androidVersion = manifest.optString("android_version").ifBlank { version }
+        assertEquals("v$androidVersion", manifest.getString("tag_name"))
+        assertEquals("https://github.com/$repository/releases/tag/v$version", manifest.getString("release_url"))
     }
 
     @Test
@@ -62,7 +64,7 @@ class UpdateManifestTest {
         )
 
         // release_url — страница релиза, а не файл: путь другой, поэтому проверяем отдельно.
-        val releaseUrl = manifest.getString("release_url")
+        val releaseUrl = manifest.optString("android_release_url").ifBlank { manifest.getString("release_url") }
         assertTrue(
             "release_url должен указывать на страницу релиза: $releaseUrl",
             releaseUrl.equals("https://github.com/$repository/releases/tag/$tag", ignoreCase = true),

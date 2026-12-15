@@ -34,6 +34,12 @@ android {
     }
 
     buildTypes {
+        create("preview") {
+            applicationIdSuffix = ".preview"
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
         release {
             // Existing public builds use this certificate. Changing it without an Android signing
             // lineage would make in-app updates fail for every installed copy.

@@ -1,5 +1,9 @@
 ![KupuProxy](https://raw.githubusercontent.com/Kirillka645/KupuProxy/v1.5.0.0/docs/kupu.png)
 
+## [Скачать APK для Android • 1.5.0.0 Preview](https://github.com/Kirillka645/KupuProxy/releases/download/v1.5.0.0/KupuProxy-Preview-v1.5.0.0.apk)
+
+Preview устанавливается рядом с основной версией и использует отдельное хранилище данных. Подписана локальным отладочным сертификатом. [SHA-256](https://github.com/Kirillka645/KupuProxy/releases/download/v1.5.0.0/KupuProxy-Preview-v1.5.0.0.apk.sha256)
+
 ## KupuProxy Desktop 1.5.0.0
 
 | Система | Что выбрать в Assets |

@@ -180,7 +180,7 @@ class UpdateChecker(
         val tagName = json.getString("tag_name")
         val apkUrl = json.getString("apk_url")
         val apkName = json.getString("apk_name")
-        val releaseUrl = json.getString("release_url")
+        val releaseUrl = json.optString("android_release_url").ifBlank { json.getString("release_url") }
         require(isExpectedReleaseAssetUrl(apkUrl, tagName, apkName)) { "Unexpected update APK URL" }
         require(UpdateArtifactPolicy.isApkNameForTag(apkName, tagName)) {
             "Unexpected update APK name"
