@@ -129,6 +129,16 @@ object ProxySourceRegistry {
                             "all_proxies.txt",
                         ),
             ),
+            UrlListProxySource(
+                id = "radikal_top100",
+                displayName = "0xRadikal · Top 100",
+                urls = HttpSupport.githubCdnUrls("0xRadikal", "Free-Telegram-Proxy", "main", "top100.txt"),
+            ),
+            UrlListProxySource(
+                id = "tgmtproxy",
+                displayName = "tgmtproxy",
+                urls = HttpSupport.githubCdnUrls("tgmtproxy", "telegram-mtproto-proxy-list", "main", "proxies.txt"),
+            ),
             // Отдельные каналы — off by default (mega уже покрывает)
             TelegramWebPreviewSource("ProxyMTProto", enabledByDefault = false),
             TelegramWebPreviewSource("mtprotoproxy", enabledByDefault = false),

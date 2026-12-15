@@ -6,6 +6,8 @@ object BuiltInSourceIdentity {
         mapOf(
             "mtpro_xyz" to setOf("MTPro.XYZ (hookzof)"),
             "tg_mega" to setOf("Telegram · mega"),
+            "radikal_top100" to setOf("0xRadikal · Top 100"),
+            "tgmtproxy" to setOf("tgmtproxy"),
             "solispirit" to setOf("SoliSpirit Mega"),
             "kort_verified" to setOf("Kort Verified"),
             "kort_ru" to setOf("kort_verified_ru", "RU (Kort)", "Kort Verified RU"),

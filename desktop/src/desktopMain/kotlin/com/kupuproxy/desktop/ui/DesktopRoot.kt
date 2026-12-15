@@ -216,10 +216,14 @@ private fun NavItem(state: AppState, tab: DesktopTab, icon: ImageVector, expande
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(38.dp)
-                .padding(vertical = 1.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(if (selected || hovered) c.subtleHover else Color.Transparent)
+                .height(44.dp)
+                .padding(vertical = 2.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(when {
+                    selected -> c.accent.copy(alpha = 0.14f)
+                    hovered -> c.subtleHover
+                    else -> Color.Transparent
+                })
                 .hoverable(interaction)
                 .clickable(interaction, null) { state.tab = tab },
             verticalAlignment = Alignment.CenterVertically,
@@ -234,7 +238,7 @@ private fun NavItem(state: AppState, tab: DesktopTab, icon: ImageVector, expande
             }
             if (expanded) {
                 Spacer(Modifier.width(16.dp))
-                FText(tab.title, Fluent.type.body, c.textPrimary, Modifier.weight(1f), maxLines = 1)
+                FText(tab.title, if (selected) Fluent.type.bodyStrong else Fluent.type.body, if (selected) c.accentText else c.textPrimary, Modifier.weight(1f), maxLines = 1)
                 if (badge != null) {
                     Box(
                         Modifier.padding(end = 10.dp).clip(CircleShape).background(c.accent).padding(horizontal = 6.dp),
@@ -346,7 +350,7 @@ private fun HomePage(state: AppState) {
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(PagePadding)) {
-            PageHeader("Главная", state.statusMessage)
+            PageHeader("Обзор сети", state.statusMessage)
             Spacer(Modifier.height(20.dp))
             PageBanners(state, showCache = true)
             HeroCard(state)
@@ -357,7 +361,7 @@ private fun HomePage(state: AppState) {
                     rows.size.toString(),
                     Icons.Outlined.Dns,
                     c.accent,
-                    if (state.scan.candidates > 0) "из ${state.scan.candidates} проверенных" else "запустите скан",
+                    if (state.scan.candidates > 0) "из ${state.scan.candidates} кандидатов" else "запустите скан",
                     Modifier.weight(1f),
                 )
                 MetricTile(
@@ -419,16 +423,31 @@ private fun HomePage(state: AppState) {
 private fun HeroCard(state: AppState) {
     val c = Fluent.colors
     val scan = state.scan
-    FluentCard(Modifier.fillMaxWidth(), padding = PaddingValues(24.dp)) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+            .background(c.card)
+            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(
+                listOf(c.accent.copy(alpha = 0.13f), Color.Transparent),
+            )).padding(24.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconPlate(if (state.busy) Icons.Outlined.Bolt else Icons.Outlined.Public, c.accent, size = 48.dp)
+            androidx.compose.foundation.Canvas(Modifier.size(58.dp)) {
+                for (ring in 1..3) {
+                    drawCircle(c.accent.copy(alpha = 0.32f), size.width * ring / 6.5f,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                }
+                val node = center + androidx.compose.ui.geometry.Offset(14.dp.toPx(), -11.dp.toPx())
+                drawCircle(c.accent, 4.dp.toPx())
+                drawLine(c.accent, center, node, 1.5.dp.toPx())
+                drawCircle(c.accent, 3.dp.toPx(), node)
+            }
             Spacer(Modifier.width(20.dp))
             Column(Modifier.weight(1f)) {
                 FText(
                     when {
                         state.busy -> scan.phase.ifBlank { "Подготовка…" }
-                        state.rows.isEmpty() -> "Найдите рабочие прокси для Telegram"
-                        else -> "Найдено ${state.rows.size} рабочих прокси"
+                        state.rows.isEmpty() -> "Прокси для Telegram"
+                        else -> "Доступно прокси: ${state.rows.size}"
                     },
                     Fluent.type.subtitle,
                 )
@@ -436,7 +455,7 @@ private fun HeroCard(state: AppState) {
                     when {
                         state.busy && scan.total > 0 -> "${scan.processed} из ${scan.total} · найдено ${state.rows.size}"
                         state.busy -> "Загрузка списков…"
-                        state.rows.isEmpty() -> "Проверим встроенные источники MTProto и SOCKS5 и покажем самые быстрые."
+                        state.rows.isEmpty() -> "Проверьте выбранные источники и сравните задержку."
                         else -> "Последняя проверка: ${formatTime(state.lastScanAt)} · ${state.sourceLabel.takeIf { it != "—" } ?: "встроенные источники"}"
                     },
                     Fluent.type.body,
@@ -444,7 +463,9 @@ private fun HeroCard(state: AppState) {
                     maxLines = 2,
                 )
             }
-            Spacer(Modifier.width(16.dp))
+        }
+        Spacer(Modifier.height(18.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
             if (state.busy) {
                 FluentButton("Остановить", { state.cancelScan() }, icon = Icons.Outlined.Stop)
             } else {

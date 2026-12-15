@@ -20,6 +20,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -108,7 +110,7 @@ private var protocolFilter by mutableStateOf(ProxyProtocol.entries.toSet())
         favoriteVersion
         // Поиск по хосту/ссылке и фильтр по протоколу поверх существующего фильтра по задержке.
         val search = searchQuery.trim()
-        val filtered =
+        val filtered = androidx.compose.runtime.remember(proxies, search, maxPing, protocolFilter) {
             proxies
                 .asSequence()
                 .filter { maxPing == Int.MAX_VALUE || it.pingMs in 1..maxPing }
@@ -123,6 +125,7 @@ private var protocolFilter by mutableStateOf(ProxyProtocol.entries.toSet())
                     }
                 }
                 .toList()
+        }
         Scaffold(
             modifier = Modifier.kupuSafeScreen(),
             topBar = {
@@ -203,6 +206,7 @@ private var protocolFilter by mutableStateOf(ProxyProtocol.entries.toSet())
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
                             singleLine = true,
+                            shape = MaterialTheme.shapes.medium,
                             placeholder = { Text(stringResource(R.string.list_search_hint)) },
                             leadingIcon = {
                                 Icon(
@@ -226,7 +230,14 @@ private var protocolFilter by mutableStateOf(ProxyProtocol.entries.toSet())
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Spacer(Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (searchQuery.isNotEmpty() || maxPing != Int.MAX_VALUE || protocolFilter.size != ProxyProtocol.entries.size) {
+                                androidx.compose.material3.TextButton(onClick = {
+                                    searchQuery = ""
+                                    maxPing = Int.MAX_VALUE
+                                    protocolFilter = ProxyProtocol.entries.toSet()
+                                }) { Text(stringResource(R.string.appearance_reset)) }
+                            }
                             ProxyProtocol.entries.forEach { protocol ->
                                 FilterChip(
                                     selected = protocol in protocolFilter,
@@ -274,7 +285,7 @@ private var protocolFilter by mutableStateOf(ProxyProtocol.entries.toSet())
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(filtered, key = ProxyWithPing::url) { proxy ->

@@ -23,6 +23,8 @@ internal fun sourceNameResource(value: String): Int? =
         "argh94_scraper" -> R.string.source_argh94_title
         "grim1313" -> R.string.source_grim1313_title
         "dubblebyte" -> R.string.source_dubblebyte_title
+        "radikal_top100" -> R.string.source_radikal_title
+        "tgmtproxy" -> R.string.source_tgmtproxy_title
         "paste_example_disabled" -> R.string.source_pastebin_title
         else -> null
     }

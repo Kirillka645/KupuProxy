@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -420,63 +421,42 @@ class MainActivity : AppCompatActivity() {
 
     @Composable
     private fun HeroCard(status: String, profile: String, onScan: () -> Unit) {
+        val colors = MaterialTheme.colorScheme
         Card(
-            colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                ),
-            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = colors.primaryContainer),
+            shape = MaterialTheme.shapes.extraLarge,
         ) {
-            Column(
-                Modifier.fillMaxWidth().padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                        Icon(
-                            Icons.Default.Shield,
-                            contentDescription = null,
-                            modifier = Modifier.size(36.dp),
-                        )
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.home_proxy_title), style = MaterialTheme.typography.headlineSmall)
+                        Text(status, style = MaterialTheme.typography.bodyMedium)
                     }
                     Spacer(Modifier.size(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.home_proxy_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            status,
-                            color =
-                                MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
-                        )
+                    androidx.compose.foundation.Canvas(Modifier.size(62.dp)) {
+                        val ink = colors.onPrimaryContainer
+                        for (ring in 1..3) {
+                            drawCircle(ink.copy(alpha = 0.20f), size.width * ring / 6.5f,
+                                style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                        }
+                        drawCircle(ink, 4.dp.toPx())
+                        val node = center + androidx.compose.ui.geometry.Offset(15.dp.toPx(), -11.dp.toPx())
+                        drawLine(ink, center, node, 1.5.dp.toPx())
+                        drawCircle(ink, 3.dp.toPx(), node)
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AssistChip(
-                        onClick = {},
-                        label = { Text(profile) },
-                        leadingIcon = {
-                            Icon(
-                                Icons.Default.Speed,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                    )
-                    AssistChip(
-                        onClick = {},
-                        label = { Text(stringResource(R.string.scan_mtproto_handshake)) },
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Default.Speed, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(
+                        stringResource(R.string.home_profile_status, profile, stringResource(R.string.scan_mtproto_handshake)),
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Button(onClick = onScan, shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
                     Icon(Icons.Default.Search, contentDescription = null)
                     Spacer(Modifier.size(8.dp))
-                    Text(
-                        stringResource(R.string.home_start_scan),
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                    Text(stringResource(R.string.home_start_scan), style = MaterialTheme.typography.titleMedium)
                 }
             }
         }
@@ -555,7 +535,8 @@ class MainActivity : AppCompatActivity() {
             )
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(ScanMode.entries, key = ScanMode::name) { mode ->
-                    AssistChip(
+                    androidx.compose.material3.FilterChip(
+                        selected = scanConfiguration.mode == mode,
                         onClick = {
                             scanConfiguration = scanConfiguration.copy(mode = mode)
                             ScanPreferences.save(this@MainActivity, scanConfiguration)
@@ -599,7 +580,7 @@ class MainActivity : AppCompatActivity() {
 
     @Composable
     private fun SectionTitle(title: String, subtitle: String) {
-        Column(Modifier.padding(top = 6.dp)) {
+        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
                 subtitle,
@@ -999,6 +980,18 @@ class MainActivity : AppCompatActivity() {
                 stringResource(R.string.source_surfboard_title),
                 stringResource(R.string.home_source_surfboard_summary),
                 Icons.Default.Speed,
+            ),
+            HomeSource(
+                "radikal_top100",
+                stringResource(R.string.source_radikal_title),
+                stringResource(R.string.home_source_radikal_summary),
+                Icons.Default.Speed,
+            ),
+            HomeSource(
+                "tgmtproxy",
+                stringResource(R.string.source_tgmtproxy_title),
+                stringResource(R.string.home_source_tgmtproxy_summary),
+                Icons.Default.Public,
             ),
             HomeSource(
                 "argh94_scraper",

@@ -5,7 +5,9 @@ import android.content.Context
 data class HomeSourceLayout(val order: List<String>, val hidden: Set<String>)
 
 object HomeLayoutPreferences {
-    val defaultOrder = listOf("solispirit", "shablin_valid", "dubblebyte", "surfboard", "argh94_scraper")
+    val defaultOrder = listOf(
+        "solispirit", "shablin_valid", "dubblebyte", "surfboard", "argh94_scraper", "radikal_top100", "tgmtproxy",
+    )
     private const val PREFS = "home_layout"
     private const val KEY_ORDER = "order"
     private const val KEY_HIDDEN = "hidden"

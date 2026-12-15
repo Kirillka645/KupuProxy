@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">KupuProxy</string>
+    <string name="home_profile_status">%1$s · %2$s</string>
+    <string name="source_radikal_title">0xRadikal · Топ-100</string>
+    <string name="source_tgmtproxy_title">tgmtproxy</string>
+    <string name="home_source_radikal_summary">Короткая подборка до 100 прокси MTProto</string>
+    <string name="home_source_tgmtproxy_summary">Расширенный открытый список MTProto</string>
     <string name="tagline">Live-скан · MTProto как в Telegram · seed offline</string>
     <string name="choose_source">Мега-скан — рабочие появятся сразу</string>
     <string name="sources_title">Источники</string>

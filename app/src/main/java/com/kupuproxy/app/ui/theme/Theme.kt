@@ -51,9 +51,9 @@ data class KupuStatusColors(
 
 val LocalStatusColors: ProvidableCompositionLocal<KupuStatusColors> = staticCompositionLocalOf {
     KupuStatusColors(
-        excellent = Color(0xFF12B76A),
-        good = Color(0xFFF79009),
-        fair = Color(0xFFF04438),
+        excellent = Color(0xFF08754D),
+        good = Color(0xFF996000),
+        fair = Color(0xFFB13C24),
         poor = Color(0xFFBA1A1A),
         offline = Color(0xFF6F7976),
     )
@@ -71,14 +71,14 @@ private val BaseLightColors =
         onSecondaryContainer = Color(0xFF121848),
         tertiary = Coral,
         onTertiary = Color.White,
-        background = Color(0xFFF4F7FB),
-        onBackground = Color(0xFF0F172A),
+        background = Color(0xFFEFF5F4),
+        onBackground = Color(0xFF102B30),
         surface = Color(0xFFFFFFFF),
-        surfaceVariant = Color(0xFFE8EEF5),
-        onSurface = Color(0xFF0F172A),
-        onSurfaceVariant = Color(0xFF5B6B7C),
-        outline = Color(0xFFC9D4E0),
-        outlineVariant = Color(0xFFC9D4E0),
+        surfaceVariant = Color(0xFFDFEBE9),
+        onSurface = Color(0xFF102B30),
+        onSurfaceVariant = Color(0xFF465F64),
+        outline = Color(0xFFC1D4D1),
+        outlineVariant = Color(0xFFC1D4D1),
     )
 
 private val BaseDarkColors =
@@ -93,14 +93,14 @@ private val BaseDarkColors =
         onSecondaryContainer = Color(0xFFE0E4FF),
         tertiary = CoralLight,
         onTertiary = Color(0xFF5A1500),
-        background = Color(0xFF0B1220),
+        background = Color(0xFF09171D),
         onBackground = Color(0xFFE8EEF7),
-        surface = Color(0xFF121A2B),
-        surfaceVariant = Color(0xFF1A2438),
+        surface = Color(0xFF11242B),
+        surfaceVariant = Color(0xFF1D333B),
         onSurface = Color(0xFFE8EEF7),
-        onSurfaceVariant = Color(0xFF9AABC0),
-        outline = Color(0xFF2C3A52),
-        outlineVariant = Color(0xFF2C3A52),
+        onSurfaceVariant = Color(0xFFAEC6CA),
+        outline = Color(0xFF354D54),
+        outlineVariant = Color(0xFF354D54),
     )
 
 private val KupuTypography =
@@ -108,10 +108,10 @@ private val KupuTypography =
         headlineSmall =
             Typography()
                 .headlineSmall
-                .copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp),
-        titleLarge = Typography().titleLarge.copy(fontWeight = FontWeight.Bold),
+                .copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp),
+        titleLarge = Typography().titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp),
         titleMedium = Typography().titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        labelLarge = Typography().labelLarge.copy(fontWeight = FontWeight.SemiBold),
+        labelLarge = Typography().labelLarge.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
     )
 
 @Composable
@@ -151,9 +151,9 @@ fun KupuProxyTheme(
     val statusColors =
         remember(colors, darkTheme) {
             KupuStatusColors(
-                excellent = if (darkTheme) Color(0xFF32D583) else Color(0xFF12B76A),
-                good = if (darkTheme) Color(0xFFFDB022) else Color(0xFFF79009),
-                fair = if (darkTheme) Color(0xFFF97066) else Color(0xFFF04438),
+                excellent = if (darkTheme) Color(0xFF32D583) else Color(0xFF08754D),
+                good = if (darkTheme) Color(0xFFFDB022) else Color(0xFF996000),
+                fair = if (darkTheme) Color(0xFFF97066) else Color(0xFFB13C24),
                 poor = colors.error,
                 offline = colors.onSurfaceVariant,
             )
@@ -182,13 +182,13 @@ private fun personalizedScheme(settings: AppearanceSettings, dark: Boolean): Col
             colorFromHex(settings.customAccent) ?: Color(ColorPalette.KUPU.accent)
         } else Color(settings.palette.accent)
 
-    val primary = if (dark) blend(primaryRaw, Color.White, 0.35f) else primaryRaw
-    val secondary = if (dark) blend(accentRaw, Color.White, 0.35f) else accentRaw
+    val primary = readableAccent(primaryRaw, dark)
+    val secondary = readableAccent(accentRaw, dark)
     val base = if (dark) BaseDarkColors else BaseLightColors
     val primaryContainer =
-        if (dark) blend(primaryRaw, Color.Black, 0.35f) else blend(primaryRaw, Color.White, 0.78f)
+        if (dark) blend(primaryRaw, base.background, 0.77f) else blend(primaryRaw, Color.White, 0.78f)
     val secondaryContainer =
-        if (dark) blend(accentRaw, Color.Black, 0.30f) else blend(accentRaw, Color.White, 0.80f)
+        if (dark) blend(accentRaw, base.background, 0.77f) else blend(accentRaw, Color.White, 0.80f)
 
     return base.copy(
         primary = primary,
@@ -200,6 +200,13 @@ private fun personalizedScheme(settings: AppearanceSettings, dark: Boolean): Col
         secondaryContainer = secondaryContainer,
         onSecondaryContainer = bestOnColor(secondaryContainer),
         tertiary = blend(primary, secondary, 0.5f),
+        onTertiary = bestOnColor(blend(primary, secondary, 0.5f)),
+        surfaceTint = primary,
+        surfaceContainerLowest = base.background,
+        surfaceContainerLow = base.surface,
+        surfaceContainer = blend(base.surface, base.surfaceVariant, 0.22f),
+        surfaceContainerHigh = blend(base.surface, base.surfaceVariant, 0.55f),
+        surfaceContainerHighest = base.surfaceVariant,
     )
 }
 
@@ -245,4 +252,14 @@ private fun blend(start: Color, end: Color, amount: Float): Color =
     )
 
 private fun bestOnColor(background: Color): Color =
-    if (background.luminance() > 0.42f) Color.Black else Color.White
+    if (background.luminance() > 0.179f) Color.Black else Color.White
+
+// Keep user-selected hues legible on neutral surfaces, even for black or white presets.
+private fun readableAccent(seed: Color, dark: Boolean): Color {
+    val target = if (dark) Color.White else Color.Black
+    for (step in 0..20) {
+        val tone = blend(seed, target, step / 20f)
+        if (if (dark) tone.luminance() >= 0.34f else tone.luminance() <= 0.145f) return tone
+    }
+    return target
+}

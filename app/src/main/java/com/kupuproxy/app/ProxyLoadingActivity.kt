@@ -215,7 +215,10 @@ class ProxyLoadingActivity : AppCompatActivity() {
 
     @Composable
     private fun ScanSummaryCard(state: ScanUiState) {
-        Card {
+        Card(
+            shape = MaterialTheme.shapes.large,
+            colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        ) {
             Column(
                 Modifier.fillMaxWidth().padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -229,7 +232,7 @@ class ProxyLoadingActivity : AppCompatActivity() {
                     )
                     Spacer(Modifier.padding(5.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(state.message, fontWeight = FontWeight.SemiBold)
+                        Text(state.message, style = MaterialTheme.typography.titleMedium)
                         Text(
                             if (state.total > 0)
                                 stringResource(
@@ -248,10 +251,11 @@ class ProxyLoadingActivity : AppCompatActivity() {
                         fontWeight = FontWeight.Bold,
                     )
                 }
-                LinearProgressIndicator(
-                    progress = { state.progress },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                if (!state.finished && state.total == 0) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                } else if (state.total > 0) {
+                    LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+                }
             }
         }
     }

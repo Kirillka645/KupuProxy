@@ -7,6 +7,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProxySourceRegistryTest {
+    @Test
+    fun additionalListsHaveStableIdentities() {
+        for (id in listOf("radikal_top100", "tgmtproxy")) {
+            val source = requireNotNull(ProxySourceRegistry.byId(id))
+            assertEquals(id, BuiltInSourceIdentity.canonicalId(source.displayName))
+        }
+    }
+
 
     @Test
     fun backgroundSourcesAreExplicitAndContainCollector() {

@@ -11,7 +11,9 @@ KupuProxy — Android-приложение для поиска, проверки
 >
 > Telegram-канал: [@KupuProxy](https://t.me/KupuProxy)
 
-## Возможности 1.4.0.1
+## Возможности 1.5.0.0
+
+В [версии 1.5.0.0](RELEASE_NOTES_1.5.0.0.md) обновлены интерфейсы Android и Desktop. Добавлены [0xRadikal](https://github.com/0xRadikal/Free-Telegram-Proxy) и [tgmtproxy](https://github.com/tgmtproxy/telegram-mtproto-proxy-list). На Android это отдельные источники, на Desktop они входят в сводный список после обновления зеркала. Доступность каждого прокси зависит от сети и времени проверки.
 
 - четыре режима проверки: быстрый, сбалансированный, полный и пользовательский;
 - полный скан до 15 000 уникальных адресов;

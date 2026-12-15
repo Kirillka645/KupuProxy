@@ -100,15 +100,15 @@ object Fluent {
     val colors: FluentColors @Composable get() = LocalFluentColors.current
     val type: FluentType @Composable get() = LocalFluentType.current
 
-    val controlRadius = 4.dp
-    val overlayRadius = 8.dp
-    val controlHeight = 32.dp
+    val controlRadius = 9.dp
+    val overlayRadius = 16.dp
+    val controlHeight = 36.dp
 }
 
 /** Акцент для светлой и тёмной темы (в Windows 11 это разные оттенки одной палитры). */
 data class AccentPair(val light: Color, val dark: Color) {
     companion object {
-        val Teal = AccentPair(light = Color(0xFF00796B), dark = Color(0xFF3DDFC8))
+        val Teal = AccentPair(light = Color(0xFF006C61), dark = Color(0xFF57DBC5))
         val Blue = AccentPair(light = Color(0xFF005FB8), dark = Color(0xFF60CDFF))
     }
 }
@@ -117,7 +117,7 @@ fun fluentColors(dark: Boolean, accentPair: AccentPair): FluentColors {
     val accent = if (dark) accentPair.dark else accentPair.light
     val onAccent = if (accent.luminance() > 0.45f) Color(0xFF000000) else Color(0xFFFFFFFF)
     return if (dark) {
-        val mica = Color(0xFF202020)
+        val mica = Color(0xFF09171D)
         FluentColors(
             isDark = true,
             accent = accent,
@@ -126,17 +126,17 @@ fun fluentColors(dark: Boolean, accentPair: AccentPair): FluentColors {
             onAccent = onAccent,
             accentText = accent,
             mica = mica,
-            layer = Color(0xFF272727),
-            layerStroke = Color(0xFF1C1C1C),
-            card = Color(0xFF2D2D2D),
-            cardHover = Color(0xFF323232),
-            cardStroke = Color(0xFF1F1F1F),
+            layer = Color(0xFF0E1E25),
+            layerStroke = Color(0xFF193039),
+            card = Color(0xFF152931),
+            cardHover = Color(0xFF1D3941),
+            cardStroke = Color(0xFF28424A),
             divider = Color(0x15FFFFFF),
             subtleHover = Color(0x0FFFFFFF),
             subtlePressed = Color(0x0AFFFFFF),
-            control = Color(0xFF2D2D2D),
-            controlHover = Color(0xFF323232),
-            controlPressed = Color(0xFF272727),
+            control = Color(0xFF152931),
+            controlHover = Color(0xFF1D3941),
+            controlPressed = Color(0xFF0E1E25),
             controlStroke = Color(0x12FFFFFF),
             controlStrokeBottom = Color(0x8BFFFFFF),
             controlStrong = Color(0x8BFFFFFF),
@@ -152,10 +152,10 @@ fun fluentColors(dark: Boolean, accentPair: AccentPair): FluentColors {
             cautionBg = Color(0xFF433519),
             criticalBg = Color(0xFF442726),
             infoBg = Color(0xFF2F2F2F),
-            flyout = Color(0xFF2C2C2C),
+            flyout = Color(0xFF19323A),
         )
     } else {
-        val mica = Color(0xFFF3F3F3)
+        val mica = Color(0xFFE4EFED)
         FluentColors(
             isDark = false,
             accent = accent,
@@ -164,23 +164,23 @@ fun fluentColors(dark: Boolean, accentPair: AccentPair): FluentColors {
             onAccent = onAccent,
             accentText = accent,
             mica = mica,
-            layer = Color(0xFFF9F9F9),
-            layerStroke = Color(0xFFE5E5E5),
+            layer = Color(0xFFF1F6F5),
+            layerStroke = Color(0xFFD6E4E1),
             card = Color(0xFFFFFFFF),
-            cardHover = Color(0xFFF9F9F9),
-            cardStroke = Color(0xFFE5E5E5),
+            cardHover = Color(0xFFF1F6F5),
+            cardStroke = Color(0xFFD6E4E1),
             divider = Color(0x14000000),
             subtleHover = Color(0x09000000),
             subtlePressed = Color(0x06000000),
             control = Color(0xFFFFFFFF),
-            controlHover = Color(0xFFF9F9F9),
+            controlHover = Color(0xFFF1F6F5),
             controlPressed = Color(0xFFF5F5F5),
             controlStroke = Color(0x0F000000),
-            controlStrokeBottom = Color(0x72000000),
-            controlStrong = Color(0x72000000),
+            controlStrokeBottom = Color(0x99000000),
+            controlStrong = Color(0x99000000),
             textPrimary = Color(0xE4000000),
             textSecondary = Color(0x9E000000),
-            textTertiary = Color(0x72000000),
+            textTertiary = Color(0x99000000),
             textDisabled = Color(0x5C000000),
             success = Color(0xFF0F7B0F),
             caution = Color(0xFF9D5D00),
@@ -198,14 +198,14 @@ fun fluentColors(dark: Boolean, accentPair: AccentPair): FluentColors {
 private fun Color.luminance(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue
 
 fun fluentType(): FluentType {
-    val base = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal)
+    val base = TextStyle(fontFeatureSettings = "tnum", fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal)
     return FluentType(
         caption = base.copy(fontSize = 12.sp, lineHeight = 16.sp),
         body = base,
         bodyStrong = base.copy(fontWeight = FontWeight.SemiBold),
         bodyLarge = base.copy(fontSize = 18.sp, lineHeight = 24.sp),
         subtitle = base.copy(fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-        title = base.copy(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.SemiBold),
+        title = base.copy(fontSize = 28.sp, letterSpacing = (-0.6).sp, lineHeight = 36.sp, fontWeight = FontWeight.SemiBold),
         titleLarge = base.copy(fontSize = 40.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold),
     )
 }

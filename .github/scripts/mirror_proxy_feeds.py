@@ -17,6 +17,8 @@ MAX_LINES = 100_000
 USER_AGENT = "KupuProxy-feed-mirror/1.0"
 
 FEEDS = {
+    "radikal_top100.txt": "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt",
+    "tgmtproxy.txt": "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
     "kort_ru.txt": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_ru.txt",
     "kort_eu.txt": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_eu.txt",
     "kort_all.txt": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all.txt",
@@ -100,6 +102,11 @@ def main() -> int:
     for name, url in FEEDS.items():
         try:
             data = download(url)
+            if name in {"radikal_top100.txt", "tgmtproxy.txt"}:
+                links = extract_mtproto([data.decode("utf-8-sig")])
+                if not links:
+                    raise ValueError("no valid Telegram links")
+                data = ("\n".join(links) + "\n").encode("utf-8")
             if name.endswith(".json"):
                 validate_json(name, data)
             downloaded[name] = data

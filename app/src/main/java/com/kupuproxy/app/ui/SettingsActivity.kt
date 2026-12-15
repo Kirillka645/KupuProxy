@@ -2,6 +2,7 @@ package com.kupuproxy.app.ui
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.ui.draw.clip
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.clickable
@@ -87,9 +88,10 @@ class SettingsActivity : AppCompatActivity() {
                             Modifier.fillMaxSize()
                                 .padding(padding)
                                 .verticalScroll(rememberScrollState())
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
                         LanguageListItem()
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         ListItem(
                             headlineContent = { Text(stringResource(R.string.appearance_title)) },
                             supportingContent = {
@@ -108,7 +110,7 @@ class SettingsActivity : AppCompatActivity() {
                                 )
                             },
                             modifier =
-                                Modifier.fillMaxWidth().clickable {
+                                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable {
                                     startActivity(
                                         Intent(
                                             this@SettingsActivity,
@@ -117,7 +119,7 @@ class SettingsActivity : AppCompatActivity() {
                                     )
                                 },
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         SettingsLink(
                             R.string.scan_settings_title,
                             R.string.scan_settings_summary,
@@ -141,7 +143,7 @@ class SettingsActivity : AppCompatActivity() {
                                 )
                             },
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         SettingsLink(
                             R.string.qr_title,
                             R.string.qr_summary,
@@ -155,7 +157,7 @@ class SettingsActivity : AppCompatActivity() {
                         ChannelSettingsListItem(
                             onClick = { TelegramIntents.openTelegramChannel(this@SettingsActivity) }
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         ListItem(
                             headlineContent = {
                                 Text(stringResource(R.string.settings_custom_sources))
@@ -173,7 +175,7 @@ class SettingsActivity : AppCompatActivity() {
                                 )
                             },
                             modifier =
-                                Modifier.fillMaxWidth().clickable {
+                                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable {
                                     startActivity(
                                         Intent(
                                             this@SettingsActivity,
@@ -182,7 +184,7 @@ class SettingsActivity : AppCompatActivity() {
                                     )
                                 },
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         ListItem(
                             headlineContent = {
                                 Text(stringResource(R.string.settings_proxy_refresh))
@@ -259,7 +261,7 @@ class SettingsActivity : AppCompatActivity() {
                                     )
                                 },
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         ListItem(
                             headlineContent = {
                                 Text(stringResource(R.string.settings_auto_update))
@@ -300,7 +302,7 @@ class SettingsActivity : AppCompatActivity() {
                                 )
                             },
                             modifier =
-                                Modifier.fillMaxWidth().clickable {
+                                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable {
                                     startActivity(
                                         Intent(this@SettingsActivity, MainActivity::class.java)
                                             .apply {
@@ -313,7 +315,7 @@ class SettingsActivity : AppCompatActivity() {
                                     )
                                 },
                         )
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
                         Text(
                             text = stringResource(R.string.settings_hint),
                             style = MaterialTheme.typography.bodyMedium,
@@ -357,7 +359,7 @@ class SettingsActivity : AppCompatActivity() {
                     contentDescription = null,
                 )
             },
-            modifier = Modifier.fillMaxWidth().clickable { languageDialogVisible = true },
+            modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable { languageDialogVisible = true },
         )
     }
 
@@ -401,7 +403,7 @@ class SettingsActivity : AppCompatActivity() {
     ) {
         Row(
             modifier =
-                Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp),
+                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(onClick = onClick).padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RadioButton(selected = selected, onClick = onClick)
@@ -422,11 +424,11 @@ class SettingsActivity : AppCompatActivity() {
             trailingContent = {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
             },
-            modifier = Modifier.fillMaxWidth().clickable {
+            modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable {
                 startActivity(Intent(this@SettingsActivity, activity))
             },
         )
-        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+        androidx.compose.foundation.layout.Spacer(Modifier.padding(vertical = 3.dp))
     }
 
     private fun saveRefresh(settings: ProxyRefreshPreferences.Settings) {

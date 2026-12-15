@@ -63,7 +63,7 @@ object StockFeeds {
         StockFeed(
             id = "mtproto_merged",
             title = "MTProto · сводный список",
-            description = "Kort, Shablin, ALIILAPRO и dubblebyte без дублей",
+            description = "Общий список без дублей, включая 0xRadikal и tgmtproxy",
             file = "mtproto_merged.txt",
             protocol = ProxyProtocol.MTPROTO,
         ),
