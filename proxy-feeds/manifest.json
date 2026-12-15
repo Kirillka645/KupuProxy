@@ -10,11 +10,13 @@
     "kort_socks5.txt",
     "kort_stats.json",
     "kort_verified.json",
+    "radikal_top100.txt",
     "shablin_valid.json",
-    "shablin_valid.txt"
+    "shablin_valid.txt",
+    "tgmtproxy.txt"
   ],
   "failed": [],
-  "mtproto_merged_count": 814,
+  "mtproto_merged_count": 1533,
   "sources": {
     "aliilapro_mtproto.txt": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
     "dubblebyte_all.txt": "https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/all_proxies.txt",
@@ -26,7 +28,9 @@
     "kort_socks5.txt": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
     "kort_stats.json": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_stats_verified.json",
     "kort_verified.json": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_all_verified.json",
+    "radikal_top100.txt": "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt",
     "shablin_valid.json": "https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.json",
-    "shablin_valid.txt": "https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.txt"
+    "shablin_valid.txt": "https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.txt",
+    "tgmtproxy.txt": "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt"
   }
 }
