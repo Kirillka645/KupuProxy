@@ -1,36 +1,38 @@
-# KupuProxy
+![KupuProxy — Telegram MTProto для Android, Windows, Linux и macOS](docs/kupu.png)
+
+<div align="center">
 
 [![Android CI](https://github.com/Kirillka645/KupuProxy/actions/workflows/android.yml/badge.svg)](https://github.com/Kirillka645/KupuProxy/actions/workflows/android.yml)
-[![Latest release](https://img.shields.io/github/v/release/Kirillka645/KupuProxy)](https://github.com/Kirillka645/KupuProxy/releases/latest)
-[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](https://github.com/Kirillka645/KupuProxy/releases)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Desktop CI](https://github.com/Kirillka645/KupuProxy/actions/workflows/desktop.yml/badge.svg)](https://github.com/Kirillka645/KupuProxy/actions/workflows/desktop.yml)
+[![Загрузки](https://img.shields.io/github/downloads/Kirillka645/KupuProxy/total?color=137d72&label=downloads)](https://github.com/Kirillka645/KupuProxy/releases)
+[![MIT](https://img.shields.io/badge/license-MIT-137d72)](LICENSE)
 
-KupuProxy — Android-приложение для поиска, проверки и подключения Telegram MTProto-прокси. Приложение собирает адреса из нескольких публичных источников и самостоятельно подтверждает их работоспособность через MTProto handshake.
+**[Скачать](#скачать)　·　[Как пользоваться](#как-пользоваться)　·　[Telegram](https://t.me/KupuProxy)　·　[Сборка](#сборка)　·　[English](#english)**
 
-> Скачать APK: [GitHub Releases](https://github.com/Kirillka645/KupuProxy/releases/latest)
->
-> Telegram-канал: [@KupuProxy](https://t.me/KupuProxy)
+</div>
 
-## Возможности 1.5.0.0
+# KupuProxy
 
-В [версии 1.5.0.0](RELEASE_NOTES_1.5.0.0.md) обновлены интерфейсы Android и Desktop. Добавлены [0xRadikal](https://github.com/0xRadikal/Free-Telegram-Proxy) и [tgmtproxy](https://github.com/tgmtproxy/telegram-mtproto-proxy-list). На Android это отдельные источники, на Desktop они входят в сводный список после обновления зеркала. Доступность каждого прокси зависит от сети и времени проверки.
+Найдите прокси для Telegram в своей сети. KupuProxy проверяет соединение, показывает задержку и передаёт выбранный адрес в Telegram. Можно сохранить несколько вариантов для Wi-Fi и мобильного интернета.
 
-- четыре режима проверки: быстрый, сбалансированный, полный и пользовательский;
-- полный скан до 15 000 уникальных адресов;
-- отдельные профили сети Auto, Wi-Fi и LTE;
-- параллельная проверка MTProto-прокси с живыми результатами;
-- история проверок, рейтинг надёжности и статистика источников;
-- фоновый контроль избранных прокси с уведомлениями;
-- создание QR-кода прокси и импорт QR из изображения;
-- настройка порядка и видимости источников на главном экране;
-- персональный дизайн: темы, палитры, HEX-цвета, скругления и размер текста;
-- локализация интерфейса и поддержка системного языка;
-- безопасные отступы для вырезов экрана, системных панелей и клавиатуры;
-- офлайн seed, локальный кэш, избранное и экспорт списков;
-- пользовательские HTTPS-источники с защитой от SSRF;
-- проверяемые обновления через GitHub Releases и SHA-256.
+## Скачать
 
-В 1.4.0.1 ускорен сбор Telegram-источников: зеркала проверяются параллельно, учитываются только ответы с валидными прокси, а уже полученные результаты не теряются из-за медленного канала. Добавлены отдельные 72-часовые снимки источников, восстановление локальных данных после прерванной записи, полный английский fallback для непереведённых строк и более строгая проверка тега, имени APK, SHA-256 и сертификата обновления.
+| Платформа | Версия | Как запустить |
+| :--- | :--- | :--- |
+| **Android 7+** | [Стабильный APK • 1.4.0.4](https://github.com/Kirillka645/KupuProxy/releases/download/v1.4.0.4/KupuProxy-v1.4.0.4.apk) | Откройте APK на телефоне |
+| **Windows x64** | [Desktop • 1.5.0.0](https://github.com/Kirillka645/KupuProxy/releases/tag/v1.5.0.0) | Распакуйте ZIP и откройте `KupuProxy.exe`. Для JAR нужна Java 17 |
+| **Linux и macOS** | [Все выпуски](https://github.com/Kirillka645/KupuProxy/releases) | Выберите DEB или архив для Linux, DMG для macOS |
+
+> [!NOTE]
+> Для Android остаётся доступной версия 1.4.0.4. Выпуск нового APK ожидает подписи прежним ключом. Сохраните установленную версию и избранное.
+
+## Что изменилось в 1.5
+
+- **Обзор сети.** На одном экране собраны результаты проверки, задержка и статистика трафика.
+- **Источники.** [0xRadikal](https://github.com/0xRadikal/Free-Telegram-Proxy) и [tgmtproxy](https://github.com/tgmtproxy/telegram-mtproto-proxy-list) добавлены в сводный список. Зеркало обновляется через [GitHub Actions](https://github.com/Kirillka645/KupuProxy/actions/workflows/mirror-proxy-feeds.yml).
+- **Оформление.** Светлая и тёмная темы, более заметная активная вкладка и новая панель запуска проверки.
+
+[Подробнее о выпуске →](RELEASE_NOTES_1.5.0.0.md)
 
 ## Как пользоваться
 
@@ -41,6 +43,12 @@ KupuProxy — Android-приложение для поиска, проверки
 5. Подключите найденный прокси или добавьте его в избранное.
 
 Быстрый режим подходит для ежедневного использования. Полный режим проверяет весь собранный список и поэтому занимает больше времени.
+
+## Обновления
+
+**Android.** Проверка доступна в настройках и при запуске. При включённой фоновой проверке Android планирует её каждые шесть часов при наличии сети. Время зависит от энергосбережения. Перед установкой приложение сверяет APK с данными релиза и сертификатом установленной версии.
+
+**Desktop.** Откройте настройки и запустите проверку вручную или включите её при старте. Приложение сверяет версию с манифестом и предлагает открыть страницу загрузки. Установка выполняется вручную.
 
 ## Безопасность и приватность
 
@@ -92,11 +100,11 @@ export JAVA_HOME=/path/to/jdk-17
 # Запускаемый uber-jar для текущей ОС
 ./gradlew :desktop:packageUberJarForCurrentOS
 # desktop/build/compose/jars/KupuProxy-<os>-<version>.jar
-java -jar desktop/build/compose/jars/KupuProxy-windows-x64-1.4.0.jar
+java -jar desktop/build/compose/jars/KupuProxy-windows-x64-1.5.0.jar
 
 # Windows: установщик .msi
 ./gradlew :desktop:packageMsi
-# desktop/build/compose/binaries/main/msi/KupuProxy-1.4.0.msi
+# desktop/build/compose/binaries/main/msi/KupuProxy-1.5.0.msi
 
 # Windows: portable-версия без установщика
 ./gradlew :desktop:createDistributable
@@ -104,7 +112,7 @@ java -jar desktop/build/compose/jars/KupuProxy-windows-x64-1.4.0.jar
 
 # Linux: .deb
 ./gradlew :desktop:packageDeb
-# desktop/build/compose/binaries/main/deb/kupuproxy_1.4.3-1_amd64.deb
+# desktop/build/compose/binaries/main/deb/kupuproxy_1.5.0-1_amd64.deb
 
 # Linux: portable .tar.gz (из portable-образа)
 ./gradlew :desktop:createDistributable
@@ -112,11 +120,11 @@ tar -czf KupuProxy-Desktop-linux-x64.tar.gz -C desktop/build/compose/binaries/ma
 
 # macOS: .dmg
 ./gradlew :desktop:packageDmg
-# desktop/build/compose/binaries/main/dmg/KupuProxy-1.4.3.dmg
+# desktop/build/compose/binaries/main/dmg/KupuProxy-1.5.0.dmg
 ```
 
 > `jpackage` требует версию в формате `MAJOR.MINOR.BUILD`, поэтому «маркетинговая» версия
-> `1.4.0.3` упаковывается как `1.4.3` (последняя цифра становится BUILD, чтобы номер рос
+> `1.5.0.0` упаковывается как `1.5.0` (последняя цифра становится BUILD, чтобы номер рос
 > от релиза к релизу). Полная версия показывается в заголовке окна и в трее.
 
 > Сборка `.msi` дополнительно требует **WiX Toolset 3.x** — он нужен `jpackage` на Windows.
@@ -127,8 +135,8 @@ tar -czf KupuProxy-Desktop-linux-x64.tar.gz -C desktop/build/compose/binaries/ma
 Запуск сразу на нужном разделе:
 
 ```bash
-java -jar KupuProxy-Desktop-1.4.0.3.jar --tab=proxies
-java -jar KupuProxy-Desktop-1.4.0.3.jar --tray      # стартовать свёрнутым в трей
+java -jar KupuProxy-Desktop-1.5.0.0.jar --tab=proxies
+java -jar KupuProxy-Desktop-1.5.0.0.jar --tray      # стартовать свёрнутым в трей
 ```
 
 ### Обновление манифеста автообновления
@@ -140,7 +148,7 @@ java -jar KupuProxy-Desktop-1.4.0.3.jar --tray      # стартовать св�
 ./gradlew assembleRelease
 pwsh tools/release/update-manifest.ps1 \
   -ApkPath app/build/outputs/apk/release/app-release.apk \
-  -Version 1.4.0.3 \
+  -Version 1.5.0.0 \
   -Changelog "Краткое описание релиза."
 ```
 
@@ -167,9 +175,7 @@ work/       фоновые проверки и обновления
 
 ## English
 
-KupuProxy collects and independently verifies Telegram proxies. Version 1.4.0.3 gives the desktop client built-in proxy sources (the repository's `proxy-feeds/` mirrors with a CDN fallback and an offline snapshot) and fixes the local proxy tunnel, autostart and file picker. Version 1.4.0.2 added a desktop client for Windows, Linux and macOS built on Compose Multiplatform, sharing one Kotlin core with the Android app, and adds SOCKS5, HTTP and WEB proxy support alongside MTProto. Availability checks now run a fast TCP preflight per host before the full protocol handshake, measure jitter across several samples, and colour-code connection quality. The brand palette is unified across both clients.
-
-Download the APK from [GitHub Releases](https://github.com/Kirillka645/KupuProxy/releases/latest). No advertising SDKs, analytics, or trackers are included.
+KupuProxy checks Telegram proxies on your network, compares latency and opens the selected proxy in Telegram. [Download Desktop](https://github.com/Kirillka645/KupuProxy/releases/latest) or get the [stable Android build](https://github.com/Kirillka645/KupuProxy/releases/tag/v1.4.0.4). Public proxies are run by third parties.
 
 ## License
 
